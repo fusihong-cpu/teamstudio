@@ -5,7 +5,8 @@ const fs=require('node:fs'),os=require('node:os'),p=require('node:path'),http=re
 const {pathToFileURL}=require('node:url');
 const file=p.join(__dirname,'..','connectors','command-broker.mjs');
 const {serve,sha}=await import(pathToFileURL(file).href);
-const root=fs.mkdtempSync(p.join(os.tmpdir(),'teamstudio-broker-'));
+const tmp=fs.realpathSync.native(os.tmpdir());
+const root=fs.mkdtempSync(p.join(tmp,'teamstudio-broker-'));
 const db=p.join(root,'commands.sqlite');
 const producer='producer-test-token-'.padEnd(43,'p');
 const a='muse-account-1-token'.padEnd(43,'a');
@@ -89,7 +90,7 @@ await three.close();
 ok('allowedHost accepts configured host and rejects spoofed host 403',goodHost.status===200&&badHost.status===403);
 await call(one.url,'poll',a,{target:'muse-1',waitMs:0},200);
 await one.close();await two.close();
-assert.equal(fs.realpathSync.native(root),root);assert.equal(p.dirname(root),os.tmpdir());assert.ok(p.basename(root).startsWith('teamstudio-broker-'));
+assert.equal(fs.realpathSync.native(root),root);assert.equal(p.dirname(root),tmp);assert.ok(p.basename(root).startsWith('teamstudio-broker-'));
 assert.ok(fs.readdirSync(root).every(n=>['commands.sqlite','commands.sqlite-wal','commands.sqlite-shm'].includes(n)));
 fs.rmSync(root,{recursive:true,force:true});
 assert.equal(checks.length,18);

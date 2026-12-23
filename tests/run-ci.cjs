@@ -125,7 +125,6 @@ async function main() {
     'tests/evidence-labels.cjs',
     'tests/historical-tsv.cjs',
     'tests/cloud-verdict-artifact.cjs',
-    'tests/config-save-race.cjs',
     'tests/rc42-bot-engine.cjs',
     'tests/rc42-command-broker.cjs',
     'tests/rc43-relay-router.cjs',
@@ -135,10 +134,11 @@ async function main() {
     'tests/relay-timeout.cjs',
     'tests/ts-423-bfix.cjs',
     'tests/ts-423-bfix-r2.cjs',
-    'tests/replace.cjs',
   ];
 
   const windowsExtraSuites = [
+    'tests/config-save-race.cjs',
+    'tests/replace.cjs',
     'tests/templates.cjs',
     'tests/guard.cjs',
     'tests/dispatch.cjs',
