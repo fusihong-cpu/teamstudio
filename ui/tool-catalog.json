@@ -1,0 +1,621 @@
+{
+  "antigravity_cli": {
+    "id": "antigravity_cli",
+    "name": "Antigravity 命令行",
+    "tools": [
+      {
+        "basis": "documented",
+        "checks": [
+          "确认项目、登录身份和目录范围",
+          "先验收候选，再另行核准写回"
+        ],
+        "evidence": [
+          "https://antigravity.google/docs/agent-settings/"
+        ],
+        "id": "cli_candidate",
+        "inputs": [
+          "任务摘要和隔离副本"
+        ],
+        "limits": [
+          "不以启动器名称证明账号独立",
+          "不向代理授予宿主机写权"
+        ],
+        "name": "项目候选改动与独立检查",
+        "outputs": [
+          "候选差异或复核意见"
+        ],
+        "status": "candidate",
+        "when": [
+          "已登记的代码改动",
+          "只读技术复核"
+        ]
+      }
+    ]
+  },
+  "antigravity_desktop": {
+    "id": "antigravity_desktop",
+    "name": "Antigravity 桌面",
+    "tools": [
+      {
+        "basis": "documented",
+        "checks": [
+          "核对工作区、账号和工单摘要",
+          "回件后核对来源，不直接采信"
+        ],
+        "evidence": [
+          "https://antigravity.google/docs/agent-settings/"
+        ],
+        "id": "desktop_handoff",
+        "inputs": [
+          "已选项目与单份文字工单"
+        ],
+        "limits": [
+          "不自动切换用户或账号",
+          "桌面授权不等于终端权限"
+        ],
+        "name": "桌面工作区单工单接力",
+        "outputs": [
+          "受控的文字回件"
+        ],
+        "status": "candidate",
+        "when": [
+          "需要桌面界面的人工交接"
+        ]
+      }
+    ]
+  },
+  "flow_music": {
+    "id": "flow_music",
+    "name": "Google Flow Music",
+    "tools": [
+      {
+        "basis": "documented",
+        "checks": [
+          "新会话 → Compose → Instrumental → Sound → Details → Generate 一次",
+          "对应曲目 More options → Download → WAV；本机验采样率、声道、时长，再按镜头剪辑"
+        ],
+        "evidence": [
+          "https://support.google.com/flow/answer/17084348?hl=en",
+          "https://support.google.com/flow/answer/17083870?hl=en"
+        ],
+        "id": "compose_instrumental",
+        "inputs": [
+          "情绪与乐器、入点落点、时长和禁用项"
+        ],
+        "limits": [
+          "输入提示中的时长不是硬限制，成曲需按画面重新剪辑。",
+          "配乐下载不等于分轨或使用许可，另核对权限。",
+          "只用已登录且核验通过的独占页，一账号一页；有并发、验证、付费、额度不足时暂停。",
+          "仅在审批范围内发送素材；不以换号规避限制。"
+        ],
+        "name": "原创纯器乐与短片配乐",
+        "outputs": [
+          "可解码 WAV 原曲",
+          "供剪辑的音乐段落"
+        ],
+        "status": "candidate",
+        "when": [
+          "配乐",
+          "BGM",
+          "纯器乐",
+          "音乐制作"
+        ]
+      },
+      {
+        "basis": "documented",
+        "checks": [
+          "核对歌词、咬字、结构、试听和下载"
+        ],
+        "evidence": [
+          "https://support.google.com/flow/answer/17084348?hl=en",
+          "https://support.google.com/flow/answer/17083870?hl=en"
+        ],
+        "id": "compose_song",
+        "inputs": [
+          "原创或获授权歌词、音乐方向、结构"
+        ],
+        "limits": [
+          "分轨与高级功能可能另有条件；不使用未经授权的歌词或人声。",
+          "只用已登录且核验通过的独占页，一账号一页；有并发、验证、付费、额度不足时暂停。",
+          "仅在审批范围内发送素材；不以换号规避限制。"
+        ],
+        "name": "歌曲或人声版本",
+        "outputs": [
+          "导出歌曲文件"
+        ],
+        "status": "candidate",
+        "when": [
+          "指定歌词",
+          "歌曲编排",
+          "人声版本"
+        ]
+      }
+    ]
+  },
+  "flow_video": {
+    "id": "flow_video",
+    "name": "Google Flow",
+    "tools": [
+      {
+        "basis": "documented",
+        "checks": [
+          "进入独立项目，核对模型、片长、比例、每次变体数量与费用",
+          "先生成一个代表镜头，确认质量和消耗后再按镜推进",
+          "每镜要有原片、时长和下载核验"
+        ],
+        "evidence": [
+          "https://support.google.com/flow/answer/16526234?hl=en",
+          "https://support.google.com/flow/answer/16935718?hl=en"
+        ],
+        "id": "shot_generation",
+        "inputs": [
+          "镜头表、角色和场景连续性、授权首尾帧、数量与成本上限"
+        ],
+        "limits": [
+          "四个及以上优先选择是调度偏好，不是供应商限制。",
+          "费用按具体工具与设置核算；不与 Gemini 网页额度混算。",
+          "只用已登录且核验通过的独占页，一账号一页；有并发、验证、付费、额度不足时暂停。",
+          "仅在审批范围内发送素材；不以换号规避限制。"
+        ],
+        "name": "导演式多镜头生成",
+        "outputs": [
+          "分镜视频文件、每镜记录"
+        ],
+        "status": "candidate",
+        "when": [
+          "四个及以上镜头",
+          "指定使用 Flow",
+          "参考图约束镜头"
+        ]
+      },
+      {
+        "basis": "documented",
+        "checks": [
+          "核对镜头顺序、总时长、参考帧、转场和导出音画同步"
+        ],
+        "evidence": [
+          "https://support.google.com/flow/answer/16935718?hl=en",
+          "https://support.google.com/flow/answer/16526234?hl=en"
+        ],
+        "id": "scene_builder",
+        "inputs": [
+          "已验收的镜头和剪辑点"
+        ],
+        "limits": [
+          "剪辑、扩展、重新生成可能另计积分；建议先本机无损核验，再决定是否用云端修改。",
+          "只用已登录且核验通过的独占页，一账号一页；有并发、验证、付费、额度不足时暂停。",
+          "仅在审批范围内发送素材；不以换号规避限制。"
+        ],
+        "name": "场景拼接与片段微调",
+        "outputs": [
+          "场景顺序、剪辑片段或导出成片"
+        ],
+        "status": "candidate",
+        "when": [
+          "多镜头排序",
+          "镜头延长",
+          "节奏调整"
+        ]
+      }
+    ]
+  },
+  "gemini_connector": {
+    "id": "gemini_connector",
+    "name": "Gemini 受限文件协作",
+    "tools": [
+      {
+        "basis": "documented",
+        "checks": [
+          "复核账号与工具权限",
+          "只向已确认的 HTTPS 应用交付单张工单",
+          "本机校验来源和版本后另存"
+        ],
+        "evidence": [
+          "https://support.google.com/gemini/answer/17209137",
+          "https://developers.google.com/connected-apps/mcp/dev-mode/usage"
+        ],
+        "id": "gemini_remote_draft",
+        "inputs": [
+          "单次批准的文本快照",
+          "源摘要与岗位授权"
+        ],
+        "limits": [
+          "不得直接开放本机目录或命令",
+          "不代表网页生成媒体会自动保存",
+          "不代开历史记录或变更账号地区"
+        ],
+        "name": "单份文件返修草稿",
+        "outputs": [
+          "待本机预览的修改稿"
+        ],
+        "status": "candidate",
+        "when": [
+          "已有合规的自定义应用和授权工作区",
+          "需要小范围文字修改"
+        ]
+      }
+    ]
+  },
+  "gemini_web": {
+    "id": "gemini_web",
+    "name": "Gemini",
+    "tools": [
+      {
+        "basis": "documented",
+        "checks": [
+          "逐一打开引用，核对页面原文与日期",
+          "区分相关链接、搜索结果和原始依据"
+        ],
+        "evidence": [
+          "https://support.google.com/gemini/answer/14143489?hl=en"
+        ],
+        "id": "google_search",
+        "inputs": [
+          "公开问题、时间范围、来源偏好"
+        ],
+        "limits": [
+          "普通回复不一定附来源；没有可复查依据时标注“未核实”。",
+          "只用已登录且核验通过的独占页，一账号一页；有并发、验证、付费、额度不足时暂停。",
+          "仅在审批范围内发送素材；不以换号规避限制。"
+        ],
+        "name": "公开资料检索与来源核对",
+        "outputs": [
+          "要点、链接、待核实项"
+        ],
+        "status": "candidate",
+        "when": [
+          "资料收集",
+          "查询最新事实",
+          "交叉核查"
+        ]
+      },
+      {
+        "basis": "documented",
+        "checks": [
+          "区分已提交、计划已确认、报告已产出",
+          "核对原文、下载后验内容而非仅验文件"
+        ],
+        "evidence": [
+          "https://support.google.com/gemini/answer/15719111?hl=en"
+        ],
+        "id": "deep_research",
+        "inputs": [
+          "研究范围、证据要求、用户允许的数据源"
+        ],
+        "limits": [
+          "计划确认、报告生成、导出分别验收；保留等待状态，不自动重跑。",
+          "只用已登录且核验通过的独占页，一账号一页；有并发、验证、付费、额度不足时暂停。",
+          "仅在审批范围内发送素材；不以换号规避限制。"
+        ],
+        "name": "深度研究",
+        "outputs": [
+          "研究计划、带引文报告"
+        ],
+        "status": "candidate",
+        "when": [
+          "多渠道调研",
+          "需要长报告和来源表"
+        ]
+      },
+      {
+        "basis": "documented",
+        "checks": [
+          "下载后验文件签名、尺寸与可解码性",
+          "核对构图、文字拼写和角色连续性"
+        ],
+        "evidence": [
+          "https://support.google.com/gemini/answer/14286560?hl=en"
+        ],
+        "id": "generate_image",
+        "inputs": [
+          "构图、光线、主体、尺寸、授权参考图"
+        ],
+        "limits": [
+          "各账号的可用模型、分辨率和下载选项不同。",
+          "只用已登录且核验通过的独占页，一账号一页；有并发、验证、付费、额度不足时暂停。",
+          "仅在审批范围内发送素材；不以换号规避限制。"
+        ],
+        "name": "图片与分镜设计",
+        "outputs": [
+          "原始图片文件"
+        ],
+        "status": "candidate",
+        "when": [
+          "视频首帧",
+          "图片",
+          "静帧分镜",
+          "海报草图"
+        ]
+      },
+      {
+        "basis": "documented",
+        "checks": [
+          "横向或纵向按任务核对",
+          "下载并解码，检查首中尾帧、时长、音轨、水印和连续性"
+        ],
+        "evidence": [
+          "https://support.google.com/gemini/answer/16126339?hl=en"
+        ],
+        "id": "generate_video",
+        "inputs": [
+          "时长、画幅、场景、动作、运镜、声音及可用参考文件"
+        ],
+        "limits": [
+          "常规 3–10 秒，部分计划可延长；实际以官方界面为准。",
+          "脚本、静图、进度提示不可代替原片。",
+          "只用已登录且核验通过的独占页，一账号一页；有并发、验证、付费、额度不足时暂停。",
+          "仅在审批范围内发送素材；不以换号规避限制。"
+        ],
+        "name": "原生视频短镜头",
+        "outputs": [
+          "原始视频文件及片段说明"
+        ],
+        "status": "candidate",
+        "when": [
+          "1–3 个视频",
+          "短片主镜头",
+          "图生视频"
+        ]
+      },
+      {
+        "basis": "documented",
+        "checks": [
+          "区分试听、导出、下载",
+          "核对声道、时长、是否有人声"
+        ],
+        "evidence": [
+          "https://support.google.com/gemini/answer/16901237?hl=en"
+        ],
+        "id": "generate_music",
+        "inputs": [
+          "乐器、场景、节奏、时长、是否纯器乐"
+        ],
+        "limits": [
+          "配乐优先考虑独立的 Flow Music，不把两者当作同一条线路。",
+          "只用已登录且核验通过的独占页，一账号一页；有并发、验证、付费、额度不足时暂停。",
+          "仅在审批范围内发送素材；不以换号规避限制。"
+        ],
+        "name": "音乐草稿及试听",
+        "outputs": [
+          "音频试听或实际下载文件"
+        ],
+        "status": "candidate",
+        "when": [
+          "指定使用 Gemini 生成音乐",
+          "音乐片段构思"
+        ]
+      },
+      {
+        "basis": "documented",
+        "checks": [
+          "回到对应页面或时间码核对",
+          "区分画面、音轨与推断"
+        ],
+        "evidence": [
+          "https://support.google.com/gemini/answer/14903178?hl=en"
+        ],
+        "id": "analyze_media",
+        "inputs": [
+          "单次获准的文件与问题"
+        ],
+        "limits": [
+          "仅限获准内容；不上传整个目录",
+          "账号独占，额度与格式以当次页面为准"
+        ],
+        "name": "分析已选图像、文档和视频",
+        "outputs": [
+          "带页码或时间码的观察和疑点"
+        ],
+        "status": "candidate",
+        "when": [
+          "核对图中细节",
+          "阅读文档",
+          "分析现有视频或音频"
+        ]
+      }
+    ]
+  },
+  "local_ticket": {
+    "id": "local_ticket",
+    "name": "本机工单与预览",
+    "tools": [
+      {
+        "basis": "documented",
+        "checks": [
+          "核准前不能推进下游",
+          "核对回件指纹和有效期",
+          "撤销或过期拒绝签收"
+        ],
+        "evidence": [
+          "BRIDGE.md"
+        ],
+        "id": "local_ticket_stdio",
+        "inputs": [
+          "本机面板明确批准的工单",
+          "绑定岗位"
+        ],
+        "limits": [
+          "仅本机标准输入输出",
+          "不能据此认定厂商在线"
+        ],
+        "name": "受限工单收发",
+        "outputs": [
+          "待本机核准的文字回件"
+        ],
+        "status": "candidate",
+        "when": [
+          "单一岗位提交文字回件",
+          "需保持接单与审批分离"
+        ]
+      },
+      {
+        "basis": "documented",
+        "checks": [
+          "比对原件指纹及本机确认值",
+          "无覆盖，另存后回读"
+        ],
+        "evidence": [
+          "BRIDGE.md"
+        ],
+        "id": "local_review_copy",
+        "inputs": [
+          "受控目录内的一份文本",
+          "已确认的回件和本机预览"
+        ],
+        "limits": [
+          "隔离示例，尚未接入正式应用",
+          "不是通用文件管理器"
+        ],
+        "name": "已选文件预览与另存",
+        "outputs": [
+          "独立的待复核文本副本"
+        ],
+        "status": "candidate",
+        "when": [
+          "接收文字返修稿",
+          "本机有明确选定的单文件"
+        ]
+      }
+    ]
+  },
+  "muse_bridge": {
+    "id": "muse_bridge",
+    "name": "Muse 私网通道",
+    "tools": [
+      {
+        "basis": "documented",
+        "checks": [
+          "核对设备身份和授权范围",
+          "校验工单、内容摘要、回执与撤销状态"
+        ],
+        "evidence": [
+          "https://ai.meta.com/muse/",
+          "https://tailscale.com/docs/features/tailscale-serve"
+        ],
+        "id": "muse_private_ticket",
+        "inputs": [
+          "已验证设备身份",
+          "单岗有效工单"
+        ],
+        "limits": [
+          "不提供任意命令或目录访问",
+          "本机关机时不能读取本机文件",
+          "断线结果不明先对账"
+        ],
+        "name": "按节点绑定接单",
+        "outputs": [
+          "待确认的文字回件"
+        ],
+        "status": "candidate",
+        "when": [
+          "需要可恢复的云端协作",
+          "工单中只包含已批准内容"
+        ]
+      }
+    ]
+  },
+  "pomelli": {
+    "id": "pomelli",
+    "name": "Google Pomelli",
+    "tools": [
+      {
+        "basis": "documented",
+        "checks": [
+          "核对品牌、产品事实、留白、清晰度和导出尺寸",
+          "发布必须另行授权"
+        ],
+        "evidence": [
+          "https://blog.google/innovation-and-ai/models-and-research/google-labs/pomelli/"
+        ],
+        "id": "brand_campaign",
+        "inputs": [
+          "获授权的公开品牌资料、受众、渠道和规格"
+        ],
+        "limits": [
+          "仅处理获授权资产，额外确认品牌准确性及商用范围。",
+          "只用已登录且核验通过的独占页，一账号一页；有并发、验证、付费、额度不足时暂停。",
+          "仅在审批范围内发送素材；不以换号规避限制。"
+        ],
+        "name": "品牌视觉与营销素材",
+        "outputs": [
+          "候选营销素材及下载文件"
+        ],
+        "status": "candidate",
+        "when": [
+          "品牌海报",
+          "社媒广告配图",
+          "产品场景"
+        ]
+      }
+    ]
+  },
+  "relay": {
+    "id": "relay",
+    "name": "中转",
+    "tools": [
+      {
+        "basis": "documented",
+        "checks": [
+          "核对站点身份、模型及本次单独授权",
+          "确认费用和额度后才能发出",
+          "只接收完整文本并独立复核"
+        ],
+        "evidence": [
+          "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create",
+          "https://developers.openai.com/api/reference/cli/resources/responses"
+        ],
+        "id": "relay_text",
+        "inputs": [
+          "已脱敏的首阶段文本，不读附件"
+        ],
+        "limits": [
+          "必须先在本机登记独立站点并明确费用和任务范围",
+          "不接受附件，不自动发送或重试"
+        ],
+        "name": "单次授权的文本中转",
+        "outputs": [
+          "经独立检查的短文本"
+        ],
+        "status": "unavailable",
+        "when": [
+          "短文本草稿",
+          "代码片段建议"
+        ]
+      }
+    ]
+  },
+  "stitch_ui": {
+    "id": "stitch_ui",
+    "name": "Google Stitch",
+    "tools": [
+      {
+        "basis": "documented",
+        "checks": [
+          "核对核心交互、响应式布局、可访问性和实际导出"
+        ],
+        "evidence": [
+          "https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-ai-ui-design/"
+        ],
+        "id": "ui_prototype",
+        "inputs": [
+          "页面结构、状态、交互、品牌规范"
+        ],
+        "limits": [
+          "原型不代表真实业务功能；导出范围按界面核验。",
+          "只用已登录且核验通过的独占页，一账号一页；有并发、验证、付费、额度不足时暂停。",
+          "仅在审批范围内发送素材；不以换号规避限制。"
+        ],
+        "name": "网页与应用界面原型",
+        "outputs": [
+          "视觉原型及平台支持的导出文件"
+        ],
+        "status": "candidate",
+        "when": [
+          "网站界面",
+          "高保真原型",
+          "设计稿转前端"
+        ]
+      }
+    ]
+  }
+}

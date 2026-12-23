@@ -1,0 +1,75 @@
+{
+  "fixture": "synthetic-only",
+  "context": {
+    "now": 1777723200000,
+    "running": true,
+    "startedAt": 1777719600000
+  },
+  "raw": {
+    "version": 1,
+    "enabled": true,
+    "generatedAt": 1777723190000,
+    "quotas": {
+      "providers": [
+        {
+          "id": "codex",
+          "error": false,
+          "updatedAt": 1777723140000,
+          "windows": [
+            {
+              "minutes": 300,
+              "remainingPercent": 36,
+              "resetAt": 1777731120000,
+              "updatedAt": null
+            },
+            {
+              "minutes": 10080,
+              "remainingPercent": 81,
+              "resetAt": 1778146200000,
+              "updatedAt": null
+            }
+          ]
+        },
+        {
+          "id": "antigravity",
+          "error": true,
+          "updatedAt": 1777723020000,
+          "windows": [
+            {
+              "minutes": 300,
+              "remainingPercent": 64.25,
+              "family": "Gemini",
+              "resetAt": 1777733580000
+            }
+          ]
+        },
+        {
+          "id": "dsh",
+          "error": false,
+          "updatedAt": 1777723080000,
+          "balance": 22.3,
+          "currency": "CNY"
+        }
+      ],
+      "stations": [
+        {
+          "accounts": [
+            {
+              "ok": true,
+              "updatedAt": 1777723140000,
+              "remaining": 5.025,
+              "currency": "USD",
+              "todayTokens": 1234
+            },
+            {
+              "ok": false,
+              "updatedAt": 1777723140000,
+              "remaining": null,
+              "currency": "USD"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

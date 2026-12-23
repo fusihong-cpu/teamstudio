@@ -1,0 +1,18 @@
+{
+  "persona": {
+    "planner": "任务规划员",
+    "proofreader": "证据核对员",
+    "producer": "制作统筹"
+  },
+  "skill": {
+    "evidence": "核对交付 · teamstudio-evidence"
+  },
+  "mcp": {
+    "bridge": "TeamStudio · 只读工单桥协议"
+  },
+  "knowledge": {
+    "receipt": "工作室手册 · 签收与验收",
+    "media": "工作室手册 · 媒体交付",
+    "project": "工作室手册 · 项目写回"
+  }
+}

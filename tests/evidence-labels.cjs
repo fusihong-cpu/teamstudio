@@ -1,0 +1,43 @@
+'use strict';
+// Test the shipped UI functions with malformed, legacy and partial records.
+const fs=require('node:fs'),p=require('node:path'),assert=require('node:assert/strict'),vm=require('node:vm');
+const source=fs.readFileSync(p.join(__dirname,'../ui/studio-base.html'),'utf8');
+const hub=fs.readFileSync(p.join(__dirname,'../ui/hub.js'),'utf8');
+const code=source.slice(source.indexOf('function redactUiText('),source.indexOf('function jobCard('));
+const one=key=>{const row=source.split('\n').find(x=>x.trim().startsWith('const '+key+'='));assert(row);return row};
+const helpers=['isLab','labName','isLive','isMuseAuto','isMuseBot','botRecover'].map(one).join('\n');
+const field=hub.split('\n').find(x=>x.trim().startsWith('const fieldView='));
+const ctx=vm.createContext({isBit:x=>/^muse_web[1-7]$/.test(x),e:String,esc:String});
+const ui=vm.runInContext(helpers+'\n'+code+'\n'+field+'\n;({artifactMeta,redactUiText,renderArtifactCard,fieldView})',ctx,{timeout:4000});
+const checks=[],failures=[];
+function test(name,fn){try{assert(fn());checks.push(name)}catch{failures.push(name)}}
+const job={status:'succeeded',recordFormat:4};
+const base={filename:'story.tsv',format:'tsv',bytes:221,sha256:'f'.repeat(64)};
+const muse={node:'muse_web1',model:'muse-drive',status:'succeeded',startedAt:'now'};
+const sound={node:'flow_music',status:'succeeded',startedAt:'now'};
+const brief=(r,x=job)=>ui.artifactMeta(x,r);
+const met=(a,r=muse)=>brief({...r,artifact:a});
+test('the UI makes no unverified promise of receiving new work while powered off',()=>!source.includes('关机可接单')&&!source.includes('供关机后'));
+test('an approved cloud attachment keeps its evidence category',()=>met({...base,verified:true}).code==='cloud_verified');
+test('cloud attachment missing the verification flag is held',()=>met(base).tone!=='good');
+test('unrecognized text attachment never says decoded',()=>met({...base,format:'text'},{node:'gemini_web2',status:'succeeded'}).tone!=='good');
+test('TSV metadata never inferred from just a media extension',()=>met({...base,format:'mp3'},sound).tone!=='good');
+test('valid local audio can omit Muse verification',()=>met({...base,format:'wav',kind:'可解码音频',seconds:1.2,sampleRate:44100},sound).code==='decoded');
+test('absent optional item cannot allege downstream was stopped',()=>{
+ const card=brief({...muse,artifactSpec:{required:false}});
+ return card.code==='optional'&&!card.note.includes('阻止');
+});
+test('absent mandatory item cannot be accepted',()=>brief({...muse,artifactSpec:{required:true}}).tone!=='good');
+test('legacy partial format does not throw',()=>met({...base,format:3},sound).tone!=='good');
+test('wrong type on a failed row does not throw',()=>met({...base,format:{}},{...muse,status:'failed'}).code==='failed');
+test('unsuccessful creative step does not show as accepted',()=>met({...base,format:'wav',kind:'可解码音频'},{...sound,status:'blocked'}).tone!=='good');
+test('incomplete time fields do not print undefined',()=>!met({...base,verified:true,tsv:{durationMs:5100}}).metricText.includes('undefined'));
+test('history view hides link credentials and email',()=>!ui.redactUiText('https://example.invalid/read?token=private-code demo@example.invalid').match(/private-code|demo@/));
+test('handoff evidence view hides secrets',()=>!ui.fieldView('证据','C:\\Users\\hidden_user\\folder\\note.txt api_key=private_string').match(/hidden_user|private_string/));
+test('history view masks home directory even without filename',()=>!ui.redactUiText('C:\\Users\\private_name').includes('private_name'));
+test('old history lacking verification details remains readable',()=>brief({...sound,artifact:{filename:'partial.wav'}},{status:'succeeded',recordFormat:3}).code==='incomplete');
+test('malformed SHA is never promoted',()=>met({...base,sha256:'invalid',verified:true}).tone!=='good');
+test('insufficient verdict outranks technical status',()=>met({...base,verified:true},{...muse,verdict:'insufficient'}).code==='insufficient');
+const summary={passed:checks.length,checks,failures,external:0};
+fs.writeFileSync(p.join(__dirname,'../evidence/evidence-labels.json'),JSON.stringify(summary,null,2)+'\n');
+if(failures.length){console.log(failures);process.exitCode=1}else console.log('PASS',checks.length,'artifact and privacy labels');

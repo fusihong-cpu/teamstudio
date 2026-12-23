@@ -1,0 +1,30 @@
+{
+  "primary_openai": {
+    "provider": "relay-primary",
+    "model": "gpt-5",
+    "responses": false,
+    "carrier": "dsh",
+    "tier": 1
+  },
+  "secondary_openai": {
+    "provider": "relay-secondary",
+    "model": "gpt-5-mini",
+    "responses": false,
+    "carrier": "dsh",
+    "tier": 1
+  },
+  "responses_openai": {
+    "provider": "relay-responses",
+    "model": "gpt-5",
+    "responses": true,
+    "carrier": "dsh",
+    "tier": 1
+  },
+  "fallback_fast": {
+    "provider": "relay-fallback",
+    "model": "gpt-4.1-mini",
+    "responses": false,
+    "carrier": "dsh",
+    "tier": 2
+  }
+}

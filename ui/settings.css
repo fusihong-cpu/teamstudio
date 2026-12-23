@@ -1,0 +1,36 @@
+#deskSettings[hidden],#deskSettings [hidden]{display:none!important}
+#deskSettings{width:min(1040px,calc(100% - 64px));margin:0 auto;padding:36px 0 70px;overflow-wrap:anywhere}
+#deskSettings p{margin:6px 0;color:var(--secondary);font:inherit;line-height:1.65}
+#deskSettings .set-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border:0;height:auto;padding:0}
+#deskSettings h1{font-family:var(--serif);font-size:30px;line-height:1.35;color:var(--ink);margin:0}
+#deskSettings h2{font:600 18px/1.5 "Microsoft YaHei UI","Segoe UI",sans-serif;color:var(--ink);margin:4px 0}
+#deskSettings .set-title p{font-size:13px}
+#deskSettings .set-buttons{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+#deskSettings .set-status{margin:14px 0 0;padding:10px 14px;border:1px solid var(--edge);border-radius:10px;background:var(--sage);color:var(--pineDark);font-size:13px}
+#deskSettings p.set-issue{color:var(--copper);background:var(--paper)}
+#deskSettings fieldset{border:0;margin:0;padding:0;min-width:0}
+#deskSettings .set-hidden{position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.set-section{display:grid;grid-template-columns:minmax(165px,29%) minmax(0,1fr);gap:24px;margin:0;padding:25px 0;border-bottom:1px solid var(--edge);min-width:0}
+.set-section>div:first-child>span{font:600 12px/1.45 "Segoe UI",sans-serif;letter-spacing:.13em;color:var(--pine)}
+#deskSettings .set-section p{font-size:13px}
+.set-fields{max-width:100%;min-width:0;padding:18px;border:1px solid var(--edge);border-radius:14px;background:#fff;box-shadow:var(--shadow)}
+#deskSettings .set-fields .set-buttons{margin-top:12px}
+.set-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+#deskSettings label{display:grid;gap:7px;min-width:0;text-align:left;font-size:13px;font-weight:600}
+#deskSettings :is(select,input[type=text],textarea){width:100%;min-width:0;max-width:100%;box-sizing:border-box;font:400 14px/1.5 "Segoe UI","Microsoft YaHei UI",sans-serif;background:#fdfdfa;color:var(--ink);border:1px solid #c4cbc2;border-radius:8px;padding:8px 10px;text-overflow:ellipsis}
+#deskSettings label.set-toggle{display:flex;gap:9px;align-items:center;text-align:left}
+#deskSettings .set-toggle input{width:16px;height:16px;accent-color:var(--pine)}
+#deskSettings #setLocalFields{margin-top:15px}
+#deskSettings #setLocalState{border-top:1px solid var(--edge);margin:12px 0 0;padding-top:9px;color:var(--pineDark)}
+#deskSettings #setLocalState.set-issue{color:var(--copper)}
+#deskSettings .set-area{margin-top:15px}#deskSettings textarea{resize:vertical}
+#deskSettings :is(select,textarea):focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+#deskSettings button:disabled{opacity:.58;cursor:not-allowed}
+#deskSettings dl{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:15px;row-gap:9px;font-size:13px;margin:0}
+#deskSettings dd{margin:0}#deskSettings dt{color:var(--secondary)}
+@media(max-width:960px){#desk .ds-brand{min-width:0}#desk .ds-nav{padding:7px 8px}}
+@media(max-width:760px){#deskSettings{width:calc(100% - 36px);padding-top:20px}.set-section{grid-template-columns:minmax(0,1fr);gap:8px;padding:18px 0}.set-fields{padding:14px}#desk .ds-brand strong{display:none}}
+@media(max-width:610px){.set-grid{grid-template-columns:minmax(0,1fr)}#desk .ds-top .ds-brand{display:none}#desk .ds-top{padding:0 8px;gap:4px}#desk .ds-nav{font-size:12px;padding:7px 5px}}
+@media(max-width:460px){#desk .ds-navigation{display:flex;gap:0;overflow-x:auto;scrollbar-width:thin}#desk .ds-nav{flex:0 0 auto}#desk .ds-top .ds-primary{font-size:12px;padding:6px}#desk .ds-top>.ds-primary svg{display:none}}
+@media(max-width:380px){#desk .ds-top{gap:2px;padding:0 4px}#desk .ds-nav{font-size:11px;padding:6px 3px}#desk .ds-top .ds-primary{font-size:11px;padding:6px 4px}}
+@media(forced-colors:active){#deskSettings .set-fields,#deskSettings .set-status{border:1px solid CanvasText}#deskSettings button:disabled{color:GrayText;opacity:1}}

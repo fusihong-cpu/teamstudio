@@ -1,0 +1,31 @@
+# Example DSH provider patch (~/.dsh/profiles/web/cordis.patch.yml)
+# Replace endpoints, model IDs, and env ref names with your own OpenAI-compatible relay providers.
+# Never commit real API keys; store actual keys in your local ~/.dsh/.credentials.yaml under `refs:`.
+
+- id: llm-pi-ai
+  config:
+    providers:
+      relay-primary:
+        api: openai-completions
+        baseURL: https://api.example.invalid/v1
+        apiKeyEnv: YOUR_PRIMARY_RELAY_KEY_REF
+        models:
+          - id: gpt-5
+      relay-secondary:
+        api: openai-completions
+        baseURL: https://api-secondary.example.invalid/v1
+        apiKeyEnv: YOUR_SECONDARY_RELAY_KEY_REF
+        models:
+          - id: gpt-5-mini
+      relay-responses:
+        api: openai-responses
+        baseURL: https://api-responses.example.invalid/v1
+        apiKeyEnv: YOUR_RESPONSES_RELAY_KEY_REF
+        models:
+          - id: gpt-5
+      relay-fallback:
+        api: openai-completions
+        baseURL: https://api-fallback.example.invalid/v1
+        apiKeyEnv: YOUR_FALLBACK_RELAY_KEY_REF
+        models:
+          - id: gpt-4.1-mini

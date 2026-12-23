@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "state": "live",
+  "reason": "ok",
+  "generatedAt": 1777723190000,
+  "rows": [
+    {
+      "product": "codex",
+      "slot": "main",
+      "family": "general",
+      "minutes": 300,
+      "metric": "remaining_percent",
+      "value": 36,
+      "unit": "%",
+      "sampledAt": 1777723140000,
+      "resetAt": 1777731120000,
+      "state": "live"
+    },
+    {
+      "product": "codex",
+      "slot": "main",
+      "family": "general",
+      "minutes": 10080,
+      "metric": "remaining_percent",
+      "value": 81,
+      "unit": "%",
+      "sampledAt": 1777723140000,
+      "resetAt": 1778146200000,
+      "state": "live"
+    },
+    {
+      "product": "antigravity",
+      "slot": "main",
+      "family": "gemini",
+      "minutes": 300,
+      "metric": "remaining_percent",
+      "value": 64.25,
+      "unit": "%",
+      "sampledAt": 1777723020000,
+      "resetAt": 1777733580000,
+      "state": "cached"
+    },
+    {
+      "product": "dsh",
+      "slot": "main",
+      "family": "general",
+      "minutes": null,
+      "metric": "balance",
+      "value": 22.3,
+      "unit": "CNY",
+      "sampledAt": 1777723080000,
+      "resetAt": null,
+      "state": "live"
+    },
+    {
+      "product": "relay",
+      "slot": "r01.01",
+      "family": "general",
+      "minutes": null,
+      "metric": "balance",
+      "value": 5.025,
+      "unit": "USD",
+      "sampledAt": 1777723140000,
+      "resetAt": null,
+      "state": "live"
+    },
+    {
+      "product": "relay",
+      "slot": "r01.01",
+      "family": "general",
+      "minutes": null,
+      "metric": "today_tokens",
+      "value": 1234,
+      "unit": "tokens",
+      "sampledAt": 1777723140000,
+      "resetAt": null,
+      "state": "live"
+    },
+    {
+      "product": "relay",
+      "slot": "r01.02",
+      "family": "general",
+      "minutes": null,
+      "metric": "balance",
+      "value": null,
+      "unit": "USD",
+      "sampledAt": 1777723140000,
+      "resetAt": null,
+      "state": "unavailable"
+    }
+  ],
+  "dotTokens": null
+}

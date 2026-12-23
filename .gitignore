@@ -1,0 +1,39 @@
+# Runtime & user data (never commit)
+studio.json
+studio-*.json
+projects.json
+relay-health.json
+relay-once.json*
+relay-routes.json
+muse-bot.json
+drive-anchor.json
+bit-bindings.json
+bit-window.json
+web-*.json
+*.dpapi
+*.pem
+*.key
+.env
+.env.*
+.credentials.yaml
+
+# Build & native binary outputs
+desktop-out/
+outputs/
+evidence/*
+!evidence/.gitkeep
+dist/
+*.exe
+*.dll
+*.mcpb
+*.zip
+
+# Python / Node / OS artifacts
+__pycache__/
+*.pyc
+*.pyo
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

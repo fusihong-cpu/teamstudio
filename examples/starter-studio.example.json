@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "active": "team-writing-starter",
+  "nodes": [],
+  "teams": [
+    {
+      "id": "team-writing-starter",
+      "name": "示例：多 AI 写作与独立审校团队",
+      "goal": "将输入需求拆分为大纲起草与独立事实校对，输出可直接审阅的成稿与验收结论。",
+      "stages": [
+        {
+          "name": "阶段 1 · 起草",
+          "roles": [
+            {
+              "name": "主笔撰稿员",
+              "task": "依据任务目标产出结构清晰、论据克制的完整初稿，标注不确定的前提。",
+              "node": "",
+              "model": "",
+              "access": "只读",
+              "gate": false
+            }
+          ]
+        },
+        {
+          "name": "阶段 2 · 独立验收门禁",
+          "roles": [
+            {
+              "name": "独立校对验收员",
+              "task": "核对初稿是否覆盖全部目标与约束，检查逻辑漏洞或未经证实的断言，输出结构化验收结论。",
+              "node": "",
+              "model": "",
+              "access": "只读",
+              "gate": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

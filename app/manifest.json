@@ -1,0 +1,31 @@
+{
+  "manifest_version": "0.3",
+  "name": "team-studio-local",
+  "display_name": "团队工作室 · TeamStudio",
+  "version": "4.2.12",
+  "description": "一个 AI 接入、统一编排全机多 AI 协同工作的本地 MCP 工作室：支持多团队并行协作（写作、开发、研究、媒体制作）、独立验收门禁、工作流模板、本机模型与受控外接通道。",
+  "author": { "name": "TeamStudio Contributors" },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"]
+    }
+  },
+  "tools": [
+    { "name": "open_studio_window", "description": "按要求打开独立工作室窗口。" },
+    { "name": "connection_summary", "description": "查看同步目录和工单方式。" },
+    { "name": "list_projects", "description": "查看本机登记的项目和验收项。" },
+    { "name": "run_project", "description": "运行并行开发、测试、独立审查和项目写入。" },
+    { "name": "open_team_studio", "description": "打开团队工作室，编辑本机团队配置。" },
+    { "name": "list_teams", "description": "查看已保存的团队和模型。" },
+    { "name": "run_teams", "description": "按用户指定的任务运行一支或多支团队。" },
+    { "name": "team_trace", "description": "核验单次运行的本机接单和交接凭据。" },
+    { "name": "team_status", "description": "查看某次运行与各阶段输出。" },
+    { "name": "list_team_runs", "description": "查看本机任务记录。" },
+    { "name": "cancel_team_run", "description": "取消未结束的运行。" }
+  ],
+  "tools_generated": true,
+  "compatibility": { "platforms": ["win32"] }
+}

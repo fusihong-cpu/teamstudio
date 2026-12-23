@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "name": "少镜头短片与配乐（1–3 镜）",
+  "kind": "video",
+  "mode": "auto",
+  "policy": "review",
+  "slots": [
+    {
+      "id": "script",
+      "role": "script",
+      "needs": [],
+      "prefer": "auto",
+      "resources": {
+        "persona": "planner"
+      }
+    },
+    {
+      "id": "shots",
+      "role": "video",
+      "needs": [
+        "script"
+      ],
+      "prefer": "gemini_web",
+      "resources": {
+        "knowledge": "media"
+      }
+    },
+    {
+      "id": "music",
+      "role": "music",
+      "needs": [
+        "script"
+      ],
+      "prefer": "flow_music",
+      "resources": {
+        "knowledge": "media"
+      }
+    },
+    {
+      "id": "assemble",
+      "role": "assemble",
+      "needs": [
+        "shots",
+        "music"
+      ],
+      "prefer": "auto",
+      "resources": {
+        "persona": "producer",
+        "skill": "evidence"
+      }
+    },
+    {
+      "id": "review",
+      "role": "media-review",
+      "needs": [
+        "assemble"
+      ],
+      "prefer": "auto",
+      "resources": {
+        "persona": "proofreader",
+        "knowledge": "receipt"
+      }
+    }
+  ]
+}

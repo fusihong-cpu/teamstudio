@@ -1,0 +1,46 @@
+/* Display-only desktop quota chip; it stays in the toolbar, never over a task. */
+.qv-trigger{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--edge);border-radius:99px;padding:6px 11px;background:var(--bone);color:var(--secondary);font:500 12px/1.45 "Segoe UI","Microsoft YaHei UI",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;flex:none}
+.qv-trigger svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round}
+.qv-trigger b{font-weight:650;letter-spacing:.12px}
+.qv-trigger[data-qv=live]{background:var(--sage);color:var(--pineDark);border-color:#ceded2}
+.qv-trigger:hover{border-color:var(--pine);color:var(--pineDark)}
+#quotaPanel{position:fixed;inset:0 0 0 auto;width:min(424px,100vw);min-width:0;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;border-radius:20px 0 0 20px;border-left:1px solid var(--edge);background:var(--paper);color:var(--ink);font:14px/1.55 "Segoe UI Variable","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums;overflow:hidden}
+#quotaPanel[open]{display:flex;flex-direction:column}
+#quotaPanel [hidden]{display:none!important}
+#quotaPanel::backdrop{background:#27372e40}
+.qv-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:24px 22px 12px}
+.qv-head>div{flex:1;min-width:120px}
+#qvTitle{font:600 27px/1.25 var(--serif);margin:0}
+#quotaPanel p{margin:0;color:var(--secondary);font-size:12px;line-height:1.65}
+#quotaPanel #qvStamp{margin-top:5px;overflow-wrap:anywhere}
+#quotaPanel button{background:var(--paper);border:1px solid var(--edge);border-radius:9px;color:var(--ink);font-size:13px;padding:8px 12px}
+#quotaPanel button:hover{background:var(--sage)}
+#quotaPanel #qvClose{color:#fff;background:var(--pine);border-color:var(--pine)}
+#quotaPanel button:disabled,#quotaPanel button[aria-disabled=true]{color:var(--secondary);opacity:.7;cursor:default}
+#quotaPanel :focus-visible,.qv-trigger:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+#qvState{font-size:13px;color:var(--pineDark);padding:0 22px 15px;border-bottom:1px solid var(--edge)}
+#qvScroll{min-height:0;overflow:auto;flex:1;overscroll-behavior:contain;padding:3px 22px 26px;scrollbar-gutter:stable}
+#quotaPanel #qvScroll:focus-visible{outline-offset:-3px}
+#quotaPanel h3{font-size:16px;line-height:1.5;margin:22px 0 9px;letter-spacing:.12px}
+.qv-row,.qv-dot,.qv-none{border:1px solid var(--edge);border-radius:13px;background:#fff;padding:13px 14px;margin:0 0 8px;box-shadow:var(--shadow);overflow-wrap:anywhere}
+.qv-row-head,.qv-sub,.qv-dot,#qvWalker{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 9px}
+.qv-row-head>span{font-size:13px;color:var(--secondary)}
+.qv-row-head>b{font-size:19px;font-weight:650;line-height:1.25}
+.qv-sub{font-size:11.5px;justify-content:flex-start;align-items:center;margin-top:8px;color:var(--secondary)}
+.qv-sub span{padding:1px 6px;border-radius:5px;background:var(--sage);font-weight:550;color:var(--pineDark)}
+.qv-row[data-state=cached] .qv-sub span{background:#f6ebdd;color:#834222}
+.qv-row meter{display:block;width:100%;height:13px;margin:7px 0 0;accent-color:var(--pine)}
+.qv-row meter::-webkit-meter-bar{border:0;background:var(--bone)}
+.qv-row meter::-webkit-meter-optimum-value{background:var(--pine);border-radius:9px}
+.qv-row[data-state=cached] meter::-webkit-meter-optimum-value{background:#a76e44}
+.qv-dot,.qv-none{margin:19px 0 13px;background:var(--bone);box-shadow:none}
+.qv-dot>span{font-size:13px;color:var(--secondary)}
+.qv-none b{display:block;margin:0 0 5px}
+#qvWalker,#quotaPanel #qvMissing{margin-top:14px}
+@media(max-width:1260px){#desk .ds-live{display:none}.qv-trigger{padding:6px 8px;gap:5px}}
+@media(max-width:1110px){#desk .ds-nav{padding:7px 8px}#desk .ds-brand{min-width:auto}.qv-label,header .qv-trigger .qv-label{display:none}}
+@media(max-width:910px){#desk .ds-navigation{overflow-x:auto;scrollbar-width:thin}#desk .ds-nav{flex:none}header .savetop{min-width:0;overflow-wrap:anywhere}.qv-trigger{font-size:12px;padding:6px 7px}}
+@media(max-width:680px){#desk .ds-nav{gap:3px}#desk .ds-navigation{gap:2px}#root main header .crumb{display:none}.qv-trigger{min-width:32px;min-height:32px;padding:5px}}
+@media(max-width:540px){.qv-trigger svg{width:15px;height:15px}.qv-trigger{gap:3px}}
+@media(max-width:430px){#quotaPanel{border-radius:0}.qv-head{gap:6px;padding:17px 14px 12px}#qvState,#qvScroll{padding-left:14px;padding-right:14px}.qv-row-head>b{font-size:17px}}
+@media(forced-colors:active){#quotaPanel,.qv-trigger,.qv-row,.qv-sub span,.qv-dot,.qv-none,#quotaPanel button{border:1px solid CanvasText}#quotaPanel :focus-visible,.qv-trigger:focus-visible{outline-color:Highlight}}
