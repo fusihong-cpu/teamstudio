@@ -29,8 +29,12 @@ node -v
 # 期望输出 v22.x.x 或更高
 ```
 
-### 1.2 获取代码并校验面板
-```powershell
+### 1.2 获取程序（二选一）
+
+- **方式 A（Windows 零编译推荐）**：从 [GitHub Releases](https://github.com/fusihong-cpu/teamstudio/releases/latest) 下载 `TeamStudio-v4.2.12-win-x64.zip`（建议用同页 `SHA256SUMS.txt` 核对哈希），解压到固定本地文件夹后直接双击 `TeamStudio.exe` 即可使用，无需编译。
+- **方式 B（源码运行，Windows / macOS / Linux 通用）**：
+
+```bash
 git clone https://github.com/fusihong-cpu/teamstudio.git
 cd teamstudio
 

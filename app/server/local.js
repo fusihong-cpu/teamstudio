@@ -1,6 +1,7 @@
 'use strict';
 
 // Isolated, loopback-only UI for the same tools that the desktop MCP host calls.
+require('./storage-root.cjs').bootstrapPosixEnv();
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -122,6 +123,13 @@ server.listen(0,'127.0.0.1',()=>{
   host='127.0.0.1:'+server.address().port;
   const url='http://'+host+route;
   if(test||desktop){process.stdout.write(url+'\n');return}
+  if(process.platform!=='win32'){
+    process.stdout.write(url+'\n');
+    const cmd=process.platform==='darwin'?'open':'xdg-open';
+    const app=spawn(cmd,[url],{shell:false,stdio:'ignore'});
+    app.once('error',()=>{});
+    return;
+  }
   const opener=path.join(process.env.SystemRoot||'C:\\Windows','System32','rundll32.exe');
   const app=spawn(opener,['url.dll,FileProtocolHandler',url],{shell:false,stdio:'ignore',windowsHide:true});
   function failed(){console.error('无法打开本机浏览器，请检查默认浏览器设置。');server.close();process.exitCode=1}

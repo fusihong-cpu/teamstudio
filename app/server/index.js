@@ -1,6 +1,7 @@
 'use strict';
 
 // Local stdio server. Only saved teams may start fixed, allowlisted runners.
+require('./storage-root.cjs').bootstrapPosixEnv();
 const fs = require('node:fs');
 const path = require('node:path');
 const { createInterface } = require('node:readline');
@@ -91,7 +92,7 @@ function validate(data) {
 }
 
 function storage() {
-  const root = process.env.STUDIO_STORAGE_ROOT || process.env.LOCALAPPDATA;
+  const root = require('./storage-root.cjs').resolveStorageRoot();
   if (!root || !path.isAbsolute(root)) throw new Notice('无法定位本机应用数据目录。');
   const dir = path.join(root, 'TeamStudioLocal');
   const file = path.join(dir, 'studio-v41.json');

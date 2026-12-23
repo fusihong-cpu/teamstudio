@@ -13,7 +13,7 @@ assert.equal(fs.realpathSync.native(root),root);
 assert.match(path.basename(root),/^ts-relay-harness-[a-zA-Z0-9]{6}$/);
 assert.equal(path.dirname(root),parent);
 for(const k of ['USERPROFILE','HOME','LOCALAPPDATA','APPDATA','STUDIO_STORAGE_ROOT'])process.env[k]=root;
-const client=path.join(root,'dsh-harness.cjs'),server=path.join(root,'relay.js'),policy=path.join(root,'approval-policy.cjs'),routerCopy=path.join(root,'relay-router.cjs');
+const client=path.join(root,'dsh-harness.cjs'),server=path.join(root,'relay.js'),policy=path.join(root,'approval-policy.cjs'),routerCopy=path.join(root,'relay-router.cjs'),storageCopy=path.join(root,'storage-root.cjs');
 const folder=path.join(root,'TeamStudioLocal');
 const grant=path.join(folder,'relay-once.json');
 const profile=path.join(root,'.dsh/profiles/web/cordis.patch.yml');
@@ -21,7 +21,8 @@ const creds=path.join(root,'.dsh/.credentials.yaml');
 const dist=path.resolve(__dirname,'../app/server/relay.js');
 const policyDist=path.resolve(__dirname,'../app/server/approval-policy.cjs');
 const routerDist=path.resolve(__dirname,'../app/server/relay-router.cjs');
-const raw=fs.readFileSync(dist),policyRaw=fs.readFileSync(policyDist),routerRaw=fs.readFileSync(routerDist);
+const storageDist=path.resolve(__dirname,'../app/server/storage-root.cjs');
+const raw=fs.readFileSync(dist),policyRaw=fs.readFileSync(policyDist),routerRaw=fs.readFileSync(routerDist),storageRaw=fs.readFileSync(storageDist);
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 const key='sk-'+sha('simulated-only').slice(0,18),host='dsh-shared.invalid';
 const base='https://'+host+'/v1',model='gpt-5',task='按时间排序交付标记，保持缺失项可见。';
@@ -35,7 +36,7 @@ const config=['- id: llm-pi-ai','  config:','    providers:','      relay-primar
 const script="module.exports={runDsh:q=>globalThis.localHarness(q)};\n";
 if(!child){
  for(const p of [folder,path.dirname(profile)])fs.mkdirSync(p,{recursive:true});
- for(const [f,s] of [[creds,credsBody],[profile,config],[client,script],[server,raw],[policy,policyRaw],[routerCopy,routerRaw]])fs.writeFileSync(f,s,{flag:'wx'});
+ for(const [f,s] of [[creds,credsBody],[profile,config],[client,script],[server,raw],[policy,policyRaw],[routerCopy,routerRaw],[storageCopy,storageRaw]])fs.writeFileSync(f,s,{flag:'wx'});
 }
 assert(fs.readFileSync(server).equals(raw));
 assert.equal(fs.readFileSync(client,'utf8'),script);

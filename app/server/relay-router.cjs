@@ -7,9 +7,13 @@
 // Never logs or persists API keys, URLs, hostnames, emails, or personal paths.
 // Never modifies global ~/.dsh config or replays spent/failed single-use orders.
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const tls = require('node:tls');
 const crypto = require('node:crypto');
+let resolveStorageRoot;
+try { ({ resolveStorageRoot } = require('./storage-root.cjs')); }
+catch { resolveStorageRoot = () => process.env.STUDIO_STORAGE_ROOT || process.env.LOCALAPPDATA || path.join(os.homedir(), '.local', 'share'); }
 
 const BUILTIN_ROUTES = Object.freeze({
   // Tier 1 (Optional Unlimited Pool): Multi-key Codex CLI ConPTY pool with LRU rotation & anti-probe guard
@@ -79,7 +83,7 @@ const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 
 function storageDir(opts = {}) {
   if (opts.storageRoot) return path.join(opts.storageRoot, 'TeamStudioLocal');
-  return path.join(process.env.STUDIO_STORAGE_ROOT || process.env.LOCALAPPDATA, 'TeamStudioLocal');
+  return path.join(resolveStorageRoot(), 'TeamStudioLocal');
 }
 function defaultLedgerPath(opts = {}) {
   return opts.ledgerPath || path.join(storageDir(opts), 'relay-health.json');
@@ -229,7 +233,7 @@ function isRegisteredInPatch(config, endpoint, r) {
 }
 
 function resolveDshHome(opts = {}) {
-  const userProfile = opts.userProfile || process.env.USERPROFILE;
+  const userProfile = opts.userProfile || process.env.USERPROFILE || os.homedir();
   const envHome = String(process.env.TEAMSTUDIO_DSH_HOME || '').trim();
   if (!userProfile && !opts.dshHome && !envHome) throw Error('MISSING_PROFILE');
   const dshHome = opts.dshHome || (envHome && path.isAbsolute(envHome) ? envHome : path.join(userProfile, '.dsh'));

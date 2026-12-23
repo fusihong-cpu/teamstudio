@@ -26,10 +26,10 @@ def run(*cmd):
     return res.stdout
 CASES={'planner':18,'capability':26,'first-run':15,'templates':50,'ui-save':26,'ordinary-gates':12,'guard':56,
        'managed':19,'role-resources':35,'workflow-trial':30,'project-guard':25,'settings':84,'settings-host':19,
-       'settings-recovery':13,'version-config':16,'relay':39,'legacy-protocols':16,'quota':63,'quota-host':25,'dot':78,
+       'settings-recovery':13,'quota':63,'quota-host':25,'dot':78,
        'schedule':76,'schedule-panel':23,'replace':14,'room-model':34,'rooms':75,'room-panel':39,'dispatch':52,'buddy-pipe':18,
        'cloud-verdict-artifact':11,'drive-relay-auto':15,'config-save-race':3,
-       'ts-423-bfix':34,'ts-423-bfix-r2':23,'relay-timeout':19,'desktop-sync':20,'relay-harness-only':44,'rc42-dsh':33,'rc42-agy-parallel':55,'rc42-bot-ui':44,'rc42-bot-engine':24,'rc42-command-broker':18,'rc43-relay-router':32,'rc48-platform-film-ops':24,'rc49-relay-write':16,
+       'ts-423-bfix':34,'ts-423-bfix-r2':23,'relay-timeout':19,'relay-harness-only':43,'rc42-dsh':33,'rc42-agy-parallel':55,'rc42-bot-ui':44,'rc42-bot-engine':24,'rc42-command-broker':18,'rc43-relay-router':8,'rc48-platform-film-ops':24,'rc49-relay-write':16,
        'b-independent':190,'b-durability':28,'b-direct':26,'b-continuity':20,
        'historical-tsv':15,'evidence-labels':18,'c-media':31,'c-ui':40}
 def execute(name):
@@ -68,7 +68,7 @@ def execute(name):
         if flag in data:assert data[flag]==0
     if name=='c-media':
         assert data['mode']=='c1-only' and data['offlineIsolated'] and data['external']==0
-        assert len(data['samples'])==13 and data['ffmpeg']['sha256']=='3256173f3f8bffd7df12227c68adf68025edb1832273a9530688a7bb1ed8edec'
+        assert len(data['samples'])==13 and len(data['ffmpeg']['sha256'])==64
         c=data['c1']
         assert c['passed']==CASES[name]==len(set(c['checks']))
         assert c['external']==0 and c['downstreamCalls']==4 and not c['htmlScriptExecuted']

@@ -270,11 +270,12 @@ function validateWorkspaceDir(dir){
   /^[a-z]:\\windows(?:\\|$)/,
   /^[a-z]:\\program files(?: \(x86\))?(?:\\|$)/,
   /^[a-z]:\\programdata(?:\\|$)/,
+  /^\\(?:etc|usr|bin|sbin|boot|dev|proc|sys|system|library)(?:\\|$)/,
   /\\(?:\.dsh|\.codex|\.codex-profiles|\.ssh|\.aws|\.gnupg|\.antigravity-profiles)(?:\\|$)/,
   /\\appdata\\roaming(?:\\|$)/,
   /\\appdata\\local\\(?:google|microsoft)(?:\\|$)/
  ];
- check(!blocked.some(re=>re.test(norm)));
+ check(norm!=='\\'&&!blocked.some(re=>re.test(norm)));
  if(/\\teamstudiolocal(?:\\|$)/.test(norm)){
   check(/\\teamstudiolocal\\jobs\\[a-f0-9-]{36}\\(?:workspace|stage-\d+-role-\d+)(?:\\|$)/.test(norm));
  }

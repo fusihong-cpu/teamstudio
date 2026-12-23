@@ -189,7 +189,7 @@ async function test(){
  const chatCases=['valid','wrong-model','alternatives','truncated','tool','refusal','duplicate','missing-done','redirect','quota','transient','network-reset','abort','key','host'];
  const responsesCases=['valid','wrong-model','mismatch','incomplete','tool-output','pending-reasoning','missing-terminal','duplicate'];
  for(const responses of [false,true])for(const mode of responses?responsesCases:chatCases){
-  const route=responses?'responses':'glm',model=responses?rsp:chat;
+  const route=responses?'responses_openai':'primary_openai',model=responses?rsp:chat;
   const ctl=new AbortController();
   current={responses,model,mode,ctl,hits:0};
   const n=fixtures.length;
